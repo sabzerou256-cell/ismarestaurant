@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ismail Restaurant — Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#082033;
+    --white:#ffffff;
+    --gold:#D9A441;
+    --orange:#FF6A00;
+    --muted:#5a5a5a;
+    --card:#f8f8f8;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+  html,body{height:100%}
+  body{
+    background-image: url("Break fst/aeff7dba-73ad-4e7c-a14f-f9f450353e02.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 30px;
+    line-height:1.45;
+    color:#111;
+  }
+
+  /* HEADER */
+  .nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:110;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 28px;
+    max-width:1200px;
+    margin:0 auto;
+    gap:12px;
+    background:rgba(255,255,255,0.95);
+    border-bottom:1px solid #eee;
+    border-radius:0 0 var(--radius) var(--radius);
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#000;
+    font-weight:700;
+    font-size:20px;
+  }
+  .brand-logo{
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    background:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--navy);
+    font-weight:800;
+  }
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{
+    color:#111;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+  }
+  .nav-links a:hover{color:var(--orange)}
+  .cart-icon{cursor:pointer;font-size:22px;color:#111;position:relative;padding:6px 8px;border-radius:8px;border:1px solid transparent;}
+.cart-icon:hover{background:#fff7ef}
+
+  /* MINI WELCOME LINE */
+  .gallery-header{
+    margin-top:90px; /* to clear header */
+    text-align:center;
+    color:var(--orange);
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:30px;
+  }
+
+  /* GALLERY GRID */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+  }
+  .gallery-item{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    transition: transform .3s, box-shadow .3s;
+    cursor:pointer;
+  }
+  .gallery-item img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    display:block;
+  }
+  .gallery-item:hover{
+    transform: scale(1.05);
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  }
+  .gallery-info{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:rgba(0,0,0,0.6);
+    color:#fff;
+    padding:12px;
+    opacity:0;
+    transition:opacity .3s ease;
+    text-align:center;
+  }
+  .gallery-item:hover .gallery-info{
+    opacity:1;
+  }
+  .gallery-info h4{
+    margin-bottom:4px;
+    font-size:18px;
+  }
+  .gallery-info p{
+    font-size:14px;
+    margin-bottom:4px;
+  }
+  .price{
+    font-weight:700;
+    color:var(--gold);
+    margin-bottom:4px;
+  }
+  .rating{
+    color:#FFD700; /* gold stars */
+    font-size:14px;
+  }
+  .order-btn {
+    display: inline-block;
+    margin-top:6px;
+    padding:6px 14px;
+    background: var(--orange);
+    color:#fff;
+    font-weight:600;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+    transition: background .3s;
+  }
+  button{background:var(--gold);color:#082033;padding:8px 12px;border:none;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:12px;}
+  .order-btn:hover {
+    background: #ff8c33; /* Slightly lighter orange */
+    transform: scale(1.07);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);}
+
+.testimonial{
+    text-align:center;
+      background:#ffffffdd;
+      margin: 40px auto 0;
+      padding:18px 22px;
+      max-width:800px;
+      border-radius:14px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);}
+
+
+ /* CART (slide-in right) */
+#cartOverlay{position:fixed;top:0;right:-100%;width:100%;max-width:420px;height:100%;background:#fff;box-shadow:-6px 0 30px rgba(0,0,0,0.18);z-index:120;transition:right .28s ease;padding:20px 18px;overflow-y:auto;}
+#cartOverlay.active{right:0}
+#cartOverlay h2{text-align:center;color:#ff7b00;margin-bottom:14px}
+.cart-box{border-radius:14px;padding:12px;background:#fff0e0;min-height:120px;margin-bottom:12px}
+.cart-item{background:#fff;padding:10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.item-details{font-size:14px}
+.item-actions{display:flex;align-items:center;gap:6px}
+.item-actions button{border:none;border-radius:50%;width:30px;height:30px;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.item-actions .decrease{background:var(--orange);color:#fff}
+.item-actions .increase{background:#28a745;color:#fff}
+.item-actions .remove{background:red;color:#fff;border-radius:6px;padding:6px 8px;height:auto;width:auto}
+#grandTotal{text-align:right;font-weight:800;margin-top:10px;color:#c74a00}
+
+/* form */
+.form-row{display:flex;gap:8px}
+.form-row input:first-child{width:75px}
+input,textarea{padding:10px;border-radius:10px;border:1px solid #ccc;width:100%}
+.btn-send{background:linear-gradient(to right,#ff7b00,#ffa500);color:white;padding:12px;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+
+
+  /* FOOTER */
+  footer{
+    margin-top:40px;
+    padding:24px;
+    text-align:center;
+    color:#fff;
+    background:var(--navy);
+    border-radius:12px;
+    font-weight:700;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:640px){
+    .nav{padding:12px}
+    .gallery-header{font-size:22px;margin-bottom:20px;}
+    .gallery-item img{height:180px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="nav">
+  <div class="brand"><div class="brand-logo">IR</div>Ismail <span style="color:var(--gold);margin-left:6px">Restaurant</span></div>
+  <div class="nav-links">
+    <a href="LANDING PAGE.html">Home</a>
+    <a href="about us.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="GALLERY PAGE.html" >Gallery</a>
+    <div class="cart-icon" title="Open cart" aria-label="Open cart" onclick="toggleCart()">🛒</div>
+  </div>
+</div>
+
+<!-- MINI WELCOME LINE -->
+<div class="gallery-header">Explore Our — Outstanding Gallery — Get a chance to Order & Win</div>
+
+<!-- GALLERY GRID -->
+<section class="gallery-grid">
+  <div class="gallery-item">
+    <img src="SNACKS/ROLLEX.jpeg" alt="Rolex">
+    <div class="gallery-info">
+      <h4>Rolex</h4>
+      <p>Classic chapati rolled with omelette and fresh veggies.</p>
+      <p class="price">UGX 3,500</p>
+      <p class="rating">⭐⭐⭐⭐☆</p>
+      <button onclick="addItem('Rolex',3500)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="MEALS/DEEP-FRIED FISH & CHIPS.jpg" alt="Fish & Chips">
+    <div class="gallery-info">
+      <h4>Fish & Chips</h4>
+      <p>Crispy fried fish served with golden fries.</p>
+      <p class="price">UGX 18,000</p>
+      <p class="rating">⭐⭐⭐⭐⭐</p>
+       <button onclick="addItem('Fish & Chips', 18000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="JUICE/BLEND.jpg" alt="Fresh Juice">
+    <div class="gallery-info">
+      <h4>Fresh Juice</h4>
+      <p>Seasonal fruits blended into refreshing drinks.</p>
+      <p class="price">UGX 4,000</p>
+      <p class="rating">⭐⭐⭐⭐☆</p>
+       <button onclick="addItem('Fresh Juice', 4000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="TEA/WHITE TEA.jpg" alt="White Tea">
+    <div class="gallery-info">
+      <h4>White Tea</h4>
+      <p>Rich and soothing tea to light up your day.</p>
+      <p class="price">UGX 5,000</p>
+      <p class="rating">⭐⭐⭐⭐⭐</p>
+      <button onclick="addItem('White Tea', 5000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="COFFEE/CAPPUCCINO.jpg" alt="Cappuccino">
+    <div class="gallery-info">
+      <h4>Cappuccino</h4>
+      <p>Rich and creamy coffee to start your day.</p>
+      <p class="price">UGX 7,000</p>
+      <p class="rating">⭐⭐⭐⭐⭐</p>
+       <button onclick="addItem('Cappuccino', 7000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="SNACKS/BURGER/CHEESE BURGER.jpg" alt="Cheese Burger">
+    <div class="gallery-info">
+      <h4>Cheese Burger</h4>
+      <p>Juicy burger with melted cheese and fresh toppings.</p>
+      <p class="price">UGX 35,000</p>
+      <p class="rating">⭐⭐⭐⭐⭐</p>
+       <button onclick="addItem('Cheese Burger',35000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="MEALS/DEEP-FRIED CHICKEN.jpg" alt="Deep-Fried Chicken">
+    <div class="gallery-info">
+      <h4>Deep-Fried Chicken</h4>
+      <p>Deep fried chicken served with chips and fresh salads.</p>
+      <p class="price">UGX 15,000</p>
+      <p class="rating">⭐⭐⭐⭐⭐</p>
+       <button onclick="addItem('Deep-Fried Chicken',15000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="MEALS/PILAO & CHIEKEN.jpg" alt="Chicken Pilau">
+    <div class="gallery-info">
+      <h4>Chicken Pilau</h4>
+      <p>Spiced rice with tender chicken and aromatic flavors.</p>
+      <p class="price">UGX 12,000</p>
+      <p class="rating">⭐⭐⭐⭐☆</p>
+       <button onclick="addItem('Chicken Pilau', 12000)" class="order-btn">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<!---TESTIMONIAL--->
+<section>
+  <div class="testimonial">
+    <h3 style="color:#082033; margin-bottom:10px;">Comment</h3>
+    <p style="font-size:15px; color:#555;">
+      “From breakfast to beverages — everything is tasty, fresh, and worth coming back for!” ☕✨
+    </p>
+    <small style="display:block; margin-top:5px; color:#666;">
+      — Chukia Waridah, 0764 237555
+    </small>
+
+    <div style="margin-top:10px;">
+      <div style="font-weight:900;color:var(--orange);font-size:18px;">
+        4.5 ★★★★☆
+      </div>
+      <div style="color:var(--muted);font-weight:700;font-size:14px;">
+        From 1,200+ reviews
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!--  FOOTER -->
+    <footer>
+      <div style="max-width:1100px;margin:0 auto;padding:10px 16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="brand">
+            <div class="brand-logo">IR</div > <p style="  color:  white;">Ismail</p> <span style="color:var(--gold);margin-left:6px">Restaurant</span></div>
+          <div style="white">Designed by Ultra-Mind Graphics • © 2025 Isma Restaurant</div>
+          <div style="display:flex;gap:12px;align-items:center">
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+<!-- FLOATING CART -->
+<aside id="cartOverlay" role="dialog" aria-label="Order cart drawer">
+  <h2>Order Cart</h2>
+  <div class="cart-box" id="cartDisplay" aria-live="polite"></div>
+
+  <form id="customerForm" autocomplete="name">
+    <label for="name">Full Name:</label>
+    <input id="name" type="text" placeholder="Your full name" required>
+    <label for="phone">Phone Number:</label>
+    <div class="form-row">
+      <input type="text" value="+256" readonly>
+      <input id="phone" type="tel" placeholder="783603155" required>
+    </div>
+    <label for="address">Delivery Address:</label>
+    <textarea id="address" rows="3" placeholder="Your delivery address" required></textarea>
+    <div id="grandTotal" style="font-weight:800;text-align:right;margin-top:6px;color:#c74a00">Grand Total: UGX 0</div>
+    <button type="submit" class="btn-send" style="margin-top:8px">Submit Order</button>
+  </form>
+</aside>
+
+
+
+<script>
+/* ----- SLIDER ----- */
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  if(!slides.length) return;
+  let i = 0;
+  function show(n){ slides.forEach(s=>s.classList.remove('active')); slides[n].classList.add('active'); }
+  show(0);
+  setInterval(()=>{ i = (i+1) % slides.length; show(i); }, 3000);
+})();
+
+/* ----- CART ----- */
+let cart=[];
+function loadCart(){
+  const box=document.getElementById('cartDisplay');
+  box.innerHTML='';
+  let total=0;
+  if(cart.length===0){ box.innerHTML="<p style='text-align:center;color:#555;'>Your cart is empty</p>"; document.getElementById('grandTotal').innerText='Grand Total: UGX 0'; return; }
+  cart.forEach((item, idx)=>{
+    const itemTotal=item.price*item.qty;
+    total+=itemTotal;
+    const row=document.createElement('div');
+    row.className='cart-item';
+    row.innerHTML=`<div class="item-details">${item.meal}<br><small>${item.qty} × UGX ${numberWithCommas(item.price)} = UGX ${numberWithCommas(itemTotal)}</small></div>
+    <div class="item-actions">
+      <button class="decrease" aria-label="Decrease" onclick="decreaseQty(${idx})">-</button>
+      <button class="increase" aria-label="Increase" onclick="increaseQty(${idx})">+</button>
+      <button class="remove" aria-label="Remove" onclick="removeItem(${idx})">X</button>
+    </div>`;
+    box.appendChild(row);
+  });
+  document.getElementById('grandTotal').innerText=`Grand Total: UGX ${numberWithCommas(total)}`;
+}
+function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+function addItem(meal, price){
+  const found=cart.find(it=>it.meal===meal);
+  if(found) found.qty+=1; else cart.push({meal, price:Number(price), qty:1});
+  loadCart();
+  openCart(); // auto-open when item added
+}
+function increaseQty(i){ cart[i].qty+=1; loadCart(); }
+function decreaseQty(i){ if(cart[i].qty>1) cart[i].qty-=1; else removeItem(i); loadCart(); }
+function removeItem(i){ cart.splice(i,1); loadCart(); }
+function toggleCart(){ const ov=document.getElementById('cartOverlay'); ov.classList.toggle('active'); }
+function openCart(){ document.getElementById('cartOverlay').classList.add('active'); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('active'); }
+/* click outside to close */
+document.addEventListener('click', function(e){
+  const overlay=document.getElementById('cartOverlay');
+  if(!overlay.classList.contains('active')) return;
+  if(e.target.closest('#cartOverlay') || e.target.closest('.cart-icon')) return;
+  closeCart();
+});
+document.getElementById('cartOverlay').addEventListener('click', e=>e.stopPropagation());
+
+/* ----- RECEIPT NUMBER ----- */
+function getNextReceiptNumber(){
+  let last=localStorage.getItem('lastReceipt')||0;
+  last=parseInt(last)+1;
+  localStorage.setItem('lastReceipt',last);
+  return last.toString().padStart(4,'0');
+}
+
+/* ----- FORM SUBMISSION (WhatsApp + Email + Print Receipt) ----- */
+const restaurantWhatsapp='256783603155';
+const restaurantEmail='sabzerou256@gmail.com';
+
+document.getElementById('customerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(cart.length===0){ alert('Your cart is empty'); return; }
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const address=document.getElementById('address').value.trim();
+  const receiptNo=getNextReceiptNumber();
+  const date=new Date().toLocaleString();
+  let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+
+  let receiptHTML=`<div style="font-family:sans-serif;width:300px;padding:12px;border:1px dashed #c74a00">
+  <h2 style="text-align:center;color:#082033;margin-bottom:6px">Isma Restaurant</h2>
+  <p style="text-align:center;font-size:14px;margin-bottom:6px">Receipt #: ${receiptNo}<br>${date}</p>
+  <p style="margin:6px 0;font-weight:700">Customer: ${name}<br>Phone: ${phone}<br>Address: ${address}</p>
+  <hr style="border:1px dashed #c74a00">
+  <ul style="list-style:none;padding:0;font-size:14px;margin:6px 0;">`;
+
+  cart.forEach((item,idx)=>{
+    const subtotal=item.qty*item.price;
+    receiptHTML+=`<li style="margin-bottom:4px;">${idx+1}. ${item.meal} x ${item.qty} = UGX ${numberWithCommas(subtotal)}</li>`;
+  });
+
+  receiptHTML+=`</ul><hr style="border:1px dashed #c74a00">
+  <p style="text-align:right;font-weight:800;color:#c74a00;margin-top:6px;">Total: UGX ${numberWithCommas(total)}</p>
+  <p style="text-align:center;font-size:12px;margin-top:6px;">Thank you for ordering!</p>
+  </div>`;
+
+  // Print Receipt
+  const win=window.open('','','width=400,height=600');
+  win.document.write(receiptHTML);
+  win.document.close();
+  win.focus();
+
+  // Send WhatsApp
+  let waText=`Receipt #%20${receiptNo}%0A${date}%0AName:%20${name}%0APhone:%20${phone}%0AAddress:%20${address}%0A%0A`;
+  cart.forEach((item,idx)=>{ waText+=`${idx+1}.%20${item.meal}%20x${item.qty}%20=UGX%20${item.price*item.qty}%0A`; });
+  waText+=`%0ATotal:%20UGX%20${total}%0AThank%20you!`;
+  window.open(`https://wa.me/${restaurantWhatsapp}?text=${waText}`, '_blank');
+
+  // Send Email
+  const emailSubject=`Order Receipt #${receiptNo}`;
+  const emailBody=`Hi ${name},%0D%0A%0D%0AHere is your receipt from Isma Restaurant:%0D%0A${receiptHTML.replace(/<[^>]+>/g,'')}`;
+  window.open(`mailto:${restaurantEmail}?subject=${emailSubject}&body=${emailBody}`);
+
+  // Reset cart & form
+  cart=[];
+  loadCart();
+  document.getElementById('customerForm').reset();
+});
+</script>
+
+
+</body>
+</html>
